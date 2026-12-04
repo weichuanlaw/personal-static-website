@@ -1,0 +1,9 @@
+# Old Express/EJS/MongoDB version of the site (kept locally for reference only)
+_legacy/
+
+node_modules/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+tmpclaude-*

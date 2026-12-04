@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software Development Portfolio | Law Wei Chuan</title>
+  <meta name="description" content="Software projects by Law Wei Chuan: C++/Qt stock screener, ML stock prediction, exoskeleton GUIs, wheelchair teleoperation and robot simulation in RViz, Gazebo and MuJoCo.">
+  <meta name="theme-color" content="#070b16">
+  <script>(function(){try{var t=localStorage.getItem("theme");if(!t)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="bg-decor" aria-hidden="true"><div class="blob blob--1"></div><div class="blob blob--2"></div></div>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="back-link" href="index.html#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="back-link__text">Back to main page</span></a>
+      <div class="nav__actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Toggle colour theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb reveal" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          <a href="index.html#projects">Past Projects</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          <span>Software Development</span>
+        </nav>
+        <span class="eyebrow reveal">Portfolio</span>
+        <h1 class="page-hero__title reveal">Software <span class="gradient-text">Development</span></h1>
+        <p class="page-hero__lead reveal">Desktop, web and robotics applications, ranging from a C++ quantitative analysis tool to real-time exoskeleton interfaces and physics-based robot simulation.</p>
+      </div>
+    </header>
+
+    <div class="container article-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc__title">Projects</p>
+        <ol>
+          <li><a href="#stock-screener">Stock Screening Application</a></li>
+          <li><a href="#stock-ml">Stock Price Prediction (ML)</a></li>
+          <li><a href="#upper-limb-app">Upper Limb Exoskeleton App</a></li>
+          <li><a href="#lower-limb-app">Lower Limb Exoskeleton App</a></li>
+          <li><a href="#wheelchair">Wheelchair Teleoperation UI</a></li>
+          <li><a href="#simulation">Upper Limb Exoskeleton Simulation</a></li>
+          <li class="toc__sub"><a href="#rviz">RViz</a></li>
+          <li class="toc__sub"><a href="#gazebo">Gazebo</a></li>
+          <li class="toc__sub"><a href="#mujoco">MuJoCo</a></li>
+        </ol>
+      </aside>
+
+      <article class="prose">
+        <section id="stock-screener">
+          <h2 class="reveal">Stock Screening Application</h2>
+          <div class="chips entry__tags reveal"><span class="chip chip--outline">C++</span><span class="chip chip--outline">Qt</span><span class="chip chip--outline">Backtesting</span><span class="chip chip--outline">Time-series analysis</span></div>
+          <figure class="reveal">
+            <a class="zoomable" href="assets/images/sw-stock-screener.webp" data-lightbox="sw" data-caption="Stock Screening Application (C++ / Qt)">
+              <img src="assets/images/sw-stock-screener.webp" alt="Screenshot of the stock screening desktop application" width="1917" height="777" loading="lazy"></a>
+          </figure>
+          <p class="reveal">I independently developed this desktop application in C++ using the Qt framework starting in 2016 to strengthen my C++ engineering skills and explore quantitative analysis of financial markets. The system was continuously improved over five years during personal time and demonstrates several capabilities including chart visualization, technical indicator analysis, and experimentation with simple quantitative trading strategies.</p>
+          <p class="reveal">The application includes automated data ingestion of publicly available historical market data from sources such as SGX and Yahoo Finance, enabling large-scale time-series analysis and backtesting. It supports backtesting across 38 technical indicators, allowing experimentation with parameter configurations and evaluation of potential trading strategies.</p>
+          <a class="btn btn--ghost btn--sm reveal" href="https://1drv.ms/v/c/d893771471b95466/IQDR80LGyEpMT46fj4IzHxcrAWNcNDyTNAyYCFSw5Z1uZD4?e=xySwZF" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Watch video demo</a>
+        </section>
+
+        <section id="stock-ml">
+          <h2 class="reveal">Stock Price Prediction using Machine Learning</h2>
+          <div class="chips entry__tags reveal"><span class="chip chip--outline">Python</span><span class="chip chip--outline">TensorFlow</span><span class="chip chip--outline">Keras</span><span class="chip chip--outline">Scikit-learn</span><span class="chip chip--outline">LSTM</span><span class="chip chip--outline">pandas</span></div>
+          <p class="reveal">To further develop my Python and machine learning skills, I built a prototype system to explore stock price prediction using historical data collected from the stock screening application. The project utilizes modern machine learning frameworks including TensorFlow, Keras, and Scikit-learn to experiment with regression, classification, and LSTM models for time-series forecasting. Data preprocessing, cleaning, and visualization were performed using NumPy, pandas, Matplotlib, and Seaborn.</p>
+          <p class="reveal">This project was designed as an exploratory study into the challenges of financial forecasting. Stock prices are influenced by many factors, including economic indicators, company performance, geopolitical events and market sentiment, which makes accurate prediction inherently difficult. The goal of this work was to investigate how machine learning techniques can be applied to financial time-series data and to better understand the limitations of such models.</p>
+          <a class="btn btn--ghost btn--sm reveal" href="https://1drv.ms/v/s!AmZUuXEUd5PYjJ5a2i8zYDrv4S1Ktg?e=GlcN7O" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Watch video demo</a>
+        </section>
+
+        <section id="upper-limb-app">
+          <h2 class="reveal">Application for Upper Limb Exoskeleton</h2>
+          <div class="chips entry__tags reveal"><span class="chip chip--outline">C++</span><span class="chip chip--outline">Python</span><span class="chip chip--outline">ROS</span><span class="chip chip--outline">Boost</span><span class="chip chip--outline">Multithreading</span><span class="chip chip--outline">Ubuntu</span></div>
+          <figure class="reveal">
+            <a class="zoomable" href="assets/images/sw-upper-limb-gui.webp" data-lightbox="sw" data-caption="Application for Upper Limb Exoskeleton">
+              <img src="assets/images/sw-upper-limb-gui.webp" alt="User interface of the upper limb exoskeleton application" width="1576" height="974" loading="lazy"></a>
+          </figure>
+          <p class="reveal">I was responsible for designing the overall software architecture, integrating software components using the Boost library and multithreading, and developing a comprehensive user interface with C++ and Python on Ubuntu using ROS (Robot Operating System) within a six-month timeframe. The objective was to enable real-time data visualization for IMUs, encoders, and force sensors, allowing users to monitor the operational condition of the exoskeleton. The system also supports customized parameter input, with user-defined data stored for personalization, and provides control capabilities for the upper limb exoskeleton.</p>
+          <a class="btn btn--ghost btn--sm reveal" href="https://1drv.ms/v/s!AmZUuXEUd5PYjJ5xuqneegELDF_Egg?e=4dkP9b" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Watch video demo</a>
+        </section>
+
+        <section id="lower-limb-app">
+          <h2 class="reveal">Application for Lower Limb Exoskeleton</h2>
+          <div class="chips entry__tags reveal"><span class="chip chip--outline">rospy</span><span class="chip chip--outline">Plotly Dash</span><span class="chip chip--outline">Flask</span><span class="chip chip--outline">Ubuntu</span></div>
+          <figure class="reveal">
+            <a class="zoomable" href="assets/images/sw-lower-limb-gui.webp" data-lightbox="sw" data-caption="Web-based GUI for Lower Limb Exoskeleton">
+              <img src="assets/images/sw-lower-limb-gui.webp" alt="Animated demo of the lower limb exoskeleton web GUI" width="800" height="449" loading="lazy"></a>
+          </figure>
+          <p class="reveal">I developed a web-based GUI on Ubuntu using rospy, Plotly Dash, and Flask. The interface enables real-time data visualization for IMUs, encoders, and force sensors integrated into a lower limb exoskeleton. It also provides functionality for controlling the exoskeleton and monitoring its operational status. The plots dynamically adapt to changes in window size to ensure responsive visualization.</p>
+          <div class="callout reveal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <p>The data currently displayed are randomly generated placeholders for demonstration purposes. The control panel remains partially incomplete due to my transition to a new company, which limited the time available to fully finalize the project.</p>
+          </div>
+        </section>
+
+        <section id="wheelchair">
+          <h2 class="reveal">User Interface for Wheelchair Teleoperation</h2>
+          <div class="chips entry__tags reveal"><span class="chip chip--outline">JavaScript</span><span class="chip chip--outline">HTML / CSS</span><span class="chip chip--outline">ROS</span><span class="chip chip--outline">rosbridge</span><span class="chip chip--outline">roslibjs</span><span class="chip chip--outline">MongoDB</span></div>
+          <figure class="reveal">
+            <a class="zoomable" href="assets/images/sw-wheelchair-ui.webp" data-lightbox="sw" data-caption="User Interface for Wheelchair Teleoperation">
+              <img src="assets/images/sw-wheelchair-ui.webp" alt="Web-based teleoperation interface for an electric wheelchair" width="1825" height="1019" loading="lazy"></a>
+          </figure>
+          <p class="reveal">I independently developed a web-based user interface within three months to teleoperate an electric wheelchair over a WLAN. Built with JavaScript, HTML, and CSS on Ubuntu using ROS, the interface displays real-time camera feeds and a 2D map of the environment. User registration and login authentication were implemented with MongoDB and Mongoose to control website access. The system leverages state-of-the-art libraries, including rosbridge and roslibjs.</p>
+          <a class="btn btn--ghost btn--sm reveal" href="https://1drv.ms/v/c/d893771471b95466/IQC6IynL4VgoSKF7tUf_BeeaAarDawWyKZlJsKZq0PXHe6g?e=bQSmSy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Watch video demo</a>
+        </section>
+
+        <section id="simulation">
+          <h2 class="reveal">Simulation of Upper Limb Exoskeleton</h2>
+          <div class="chips entry__tags reveal"><span class="chip chip--outline">ROS</span><span class="chip chip--outline">RViz</span><span class="chip chip--outline">Gazebo</span><span class="chip chip--outline">MuJoCo</span><span class="chip chip--outline">URDF</span></div>
+          <p class="reveal">This robot arm (Upper Limb Exoskeleton) is designed to provide assistive force for patients suffering from stroke, spinal cord injuries or weak motor control in their arms to regain the ability to perform daily tasks such as eating, drinking, and other personal care activities independently. The assistive support force from the robot arm encourages patients to engage more in daily activities, which can contribute to overall physical and mental well-being. In other words, improving the ability to perform ADLs also directly impacts a patient's quality of life.</p>
+
+          <h3 id="rviz" class="reveal">RViz</h3>
+          <figure class="reveal">
+            <a class="zoomable" href="assets/images/sw-rviz.webp" data-lightbox="sw" data-caption="RViz simulation of human and robot arms">
+              <img src="assets/images/sw-rviz.webp" alt="Animated RViz simulation of the human arm and robot arm" width="800" height="449" loading="lazy"></a>
+          </figure>
+          <p class="reveal">The robot arm is attached to the user's forearm to provide assistive force. Occasionally, collisions occur between humans and the robot arm at specific postures due to its design. A colleague has developed an algorithm to define a spectrum of postures that could potentially lead to collisions. This algorithm determines the angles and positions of both the human arm and the robot arm during collisions. I have created a simulation of the human and robot arms in RViz to verify potential collisions at these specific postures. Sliding bars are used to adjust the angle of each joint according to the orientations and positions of the arms provided by the algorithm, allowing us to visually inspect whether collisions occur. Once all potential collisions have been validated, we will improve our control algorithm to prevent users of the robot arm from moving into postures that lead to collisions.</p>
+          <figure class="reveal">
+            <a class="zoomable" href="assets/images/sw-collision.webp" data-lightbox="sw" data-caption="Left: normal interaction. Right: a posture that leads to a collision.">
+              <img src="assets/images/sw-collision.webp" alt="Comparison of non-collision and collision postures between human arm and robot arm" width="1814" height="1017" loading="lazy"></a>
+            <figcaption>Left: normal interaction between human and the robot arm. Right: one of the postures detected by our algorithm that leads to a collision, where the upper arm (orange) collides with one of the links (turquoise).</figcaption>
+          </figure>
+
+          <h3 id="gazebo" class="reveal">Gazebo</h3>
+          <figure class="reveal">
+            <a class="zoomable" href="assets/images/sw-gazebo.webp" data-lightbox="sw" data-caption="Gazebo physics simulation">
+              <img src="assets/images/sw-gazebo.webp" alt="Animated Gazebo simulation of the robot arm" width="800" height="449" loading="lazy"></a>
+          </figure>
+          <p class="reveal">Another objective of the simulation is to validate the feasibility and capabilities of our developed models. The robot arm operates in multiple modes, including compensating for its own gravitational force to maintain its posture in 3D space and providing patients with dynamic assistive forces for activities of daily living such as eating, drinking, and reaching items. Gazebo can simulate a physics environment; however, due to the design of the robotic arm, it encounters difficulties in simulating closed kinematic chains when using URDF. The simulation does not enforce constraints to maintain closed linkages, causing the links forming the robot arm to separate as soon as the simulation starts. I couldn't switch to SDF as several ROS tools still rely on URDF. Therefore, MuJoCo is being considered as an alternative option.</p>
+
+          <h3 id="mujoco" class="reveal">MuJoCo</h3>
+          <p class="reveal">MuJoCo has the capability to simulate the model in a physics environment. Although MuJoCo cannot directly simulate closed-loop link mechanisms, it offers unique functions to achieve this. I used its Weld function to create closed-loop mechanisms. Subsequently, we employed our developed control models in the simulation for verification. Behaviorally, we observed minor differences between the simulation and reality of the robot arm, likely due to factors such as unmodeled wires affecting the center of gravity of the robot links and friction in each joint. By adjusting parameters such as the friction coefficient, damping, etc., its behavior in the simulation aligns more closely with our expectations.</p>
+          <div class="compare-grid">
+            <figure class="reveal">
+              <a class="zoomable" href="assets/images/sw-mujoco-gc.webp" data-lightbox="sw" data-caption="MuJoCo: gravity compensation">
+                <img src="assets/images/sw-mujoco-gc.webp" alt="Animated MuJoCo simulation of the robot arm performing gravity compensation" width="800" height="449" loading="lazy"></a>
+              <figcaption>The robot arm performing gravity compensation, supporting its own weight and holding its posture in 3D space.</figcaption>
+            </figure>
+            <figure class="reveal" style="--d:.08s">
+              <a class="zoomable" href="assets/images/sw-mujoco-human.webp" data-lightbox="sw" data-caption="MuJoCo: robot arm attached to the user's forearm">
+                <img src="assets/images/sw-mujoco-human.webp" alt="Animated MuJoCo simulation of the robot arm attached to a human forearm" width="800" height="449" loading="lazy"></a>
+              <figcaption>The robot arm attached to the user's forearm, demonstrating realistic interactions in a physical environment.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <nav class="pager" aria-label="More projects">
+          <a class="card card--hover" href="full-stack.html"><small>← Previous</small><strong>Full Stack Development</strong></a>
+          <a class="card card--hover pager__next" href="robotics.html"><small>Next →</small><strong>Robotics Development</strong></a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span data-year>2026</span> Law Wei Chuan · Last updated <span data-last-updated>Dec 2026</span></p>
+      <a class="back-link" href="index.html#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="back-link__text">Back to main page</span></a>
+    </div>
+  </footer>
+  <button class="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7M12 19V5"/></svg></button>
+</body>
+</html>
