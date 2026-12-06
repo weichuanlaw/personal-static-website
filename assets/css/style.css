@@ -304,7 +304,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 @keyframes wheel { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(10px); } }
 
 /* Stats strip */
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: -20px; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); background: var(--border); position: relative; z-index: 2; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); background: var(--border); position: relative; z-index: 2; }
 .stat { background: var(--surface-solid); padding: 26px 24px; text-align: center; }
 .stat__num { font-family: var(--font-display); font-size: clamp(2rem, 3.4vw, 2.6rem); font-weight: 700; line-height: 1; letter-spacing: -.03em; margin-bottom: 8px; }
 .stat__label { color: var(--text-muted); font-size: .9rem; }
@@ -368,7 +368,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .soft-card .skill-card__head { margin: 0; }
 
 /* Current work */
-.current { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.current { display: grid; grid-template-columns: 1fr; gap: 48px; align-items: start; }
 .current__text p { color: var(--text-muted); }
 .badge {
   display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: var(--radius-pill);
@@ -385,6 +385,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .layer:hover { border-color: var(--border-strong); transform: translateX(4px); }
 .layer__name { font-family: var(--font-mono); font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); padding-top: 6px; }
 .figure-card { margin: 40px 0 0; }
+.figure-card__video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-md); background: var(--surface-solid); }
 .figure-card .zoomable { border-radius: var(--radius-md); overflow: hidden; background: #fff; }
 
 /* Zoomable images */
@@ -504,7 +505,7 @@ figcaption { margin-top: 14px; color: var(--text-faint); font-size: .9rem; text-
   .stl__table th, .stl__table td { padding: 2px 0; border: 0; white-space: normal !important; }
   .stl__table td:nth-of-type(1)::before { content: "Area: "; color: var(--text-faint); }
   .stl__table td:nth-of-type(2)::before { content: "Years used: "; color: var(--text-faint); }
-  .stl__table td:nth-of-type(3)::before { content: "Core skill: "; color: var(--text-faint); }
+  .stl__table td:nth-of-type(3)::before { content: "Peak share: "; color: var(--text-faint); }
   .stl__table td:nth-of-type(4)::before { content: "Tools: "; color: var(--text-faint); }
 }
 /* Certifications */

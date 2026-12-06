@@ -1,51 +1,50 @@
 /* ==========================================================================
    Skills across my career (bubble timeline)
    --------------------------------------------------------------------------
-   EDIT THE DATA BELOW to update the chart.
+   EDIT THE DATA BELOW to update the chart (source: assets/docs/Timeline.xlsx).
    - eras:   bands along the top. start/end are years; decimals = part of a year
-             (2019.5 = mid-2019). Use end: null for "present". "short" is the
-             label used on small screens.
-   - lanes:  one row per skillset. levels maps year -> 1 (occasional),
-             2 (regular) or 3 (core skill that year).
+             (2019.5 = mid-2019). Use end: null for "present". "row" (optional)
+             is the band row (0 = top) for overlapping bands. "short" is the
+             label used when space is tight.
+   - lanes:  one row per skillset. levels maps year -> share of that year's
+             time, out of 10 (each year's lanes add up to 10). 0 = not shown.
    ========================================================================== */
 (function () {
   "use strict";
 
   var DATA = {
-    from: 2008,
+    from: 2013,
+    total: 10,
     eras: [
-      { label: "Diploma, NYP", short: "NYP", start: 2008.25, end: 2010.25, kind: "edu" },
-      { label: "B.Eng.", short: "NTU", start: 2010.25, end: 2013.55, kind: "edu" },
-      { label: "Robotics & automation R&D", short: "Robotics", start: 2013.55, end: 2019.5, kind: "work" },
+      { label: "Robotics & automation R&D", short: "Robotics", start: 2013, end: 2019.5, kind: "work" },
       { label: "Rehabilitation robotics", short: "Rehab", start: 2019.5, end: 2024.5, kind: "work" },
       { label: "Digital twin, TCOMS", short: "TCOMS", start: 2024.5, end: null, kind: "work" }
     ],
     families: {
       hw: "Robotics & hardware",
-      sw: "Software & visualization",
+      sw: "Software & web",
       data: "Data & cloud"
     },
     lanes: [
-      { name: "Mechanical design & CAD", family: "hw", tools: "SolidWorks, mechanism design, prototyping",
-        levels: { 2008: 1, 2009: 2, 2010: 2, 2011: 2, 2012: 2, 2013: 3, 2014: 3, 2015: 3, 2016: 3, 2017: 3, 2018: 3, 2019: 3, 2020: 2, 2021: 2, 2022: 2, 2023: 2, 2024: 1 } },
-      { name: "Robotics & control", family: "hw", tools: "Mechatronics, sensors, automation, ROS",
-        levels: { 2008: 2, 2009: 2, 2010: 2, 2011: 2, 2012: 2, 2013: 3, 2014: 3, 2015: 3, 2016: 3, 2017: 3, 2018: 3, 2019: 3, 2020: 3, 2021: 3, 2022: 3, 2023: 3, 2024: 1 } },
-      { name: "3D rendering & simulation", family: "sw", tools: "Photorealistic rendering, RViz, Gazebo, MuJoCo, Unity",
-        levels: { 2014: 2, 2015: 2, 2016: 2, 2017: 2, 2018: 2, 2019: 2, 2020: 3, 2021: 3, 2022: 3, 2023: 3, 2024: 2, 2025: 2, 2026: 2 } },
-      { name: "C++ & desktop apps", family: "sw", tools: "C++, Qt, Boost, multithreading",
-        levels: { 2017: 1, 2018: 2, 2019: 2, 2020: 2, 2021: 2, 2022: 2, 2023: 2, 2024: 1 } },
-      { name: "Python & machine learning", family: "sw", tools: "Python, pandas, TensorFlow, PyTorch, scikit-learn",
-        levels: { 2019: 1, 2020: 2, 2021: 2, 2022: 2, 2023: 2, 2024: 3, 2025: 3, 2026: 3 } },
-      { name: "Web & full-stack", family: "sw", tools: "JavaScript, React, Flask, Plotly Dash, Socket.IO",
-        levels: { 2020: 1, 2021: 2, 2022: 2, 2023: 2, 2024: 3, 2025: 3, 2026: 3 } },
-      { name: "Data engineering & streaming", family: "data", tools: "SQL, TimescaleDB, Redis, Celery, Kafka, Flink",
-        levels: { 2024: 2, 2025: 3, 2026: 3 } },
-      { name: "DevOps & cloud", family: "data", tools: "Docker, Docker Compose, Grafana, AWS",
-        levels: { 2024: 2, 2025: 2, 2026: 3 } }
+      // ordered by when each skill was most used, so the circles step diagonally
+      { name: "Automation & Control", family: "hw", tools: "Mechatronics, sensors, automation, PLCs, control systems, embedded systems",
+        levels: { 2013: 2, 2014: 5, 2015: 3, 2016: 1 } },
+      { name: "Mechanical Design & CAD", family: "hw", tools: "SolidWorks, mechanism design, prototyping, part assembly, 3D printing",
+        levels: { 2013: 7, 2014: 4, 2015: 5, 2016: 7, 2017: 7, 2018: 7, 2019: 7, 2020: 7, 2021: 7, 2022: 4, 2023: 1, 2024: 1 } },
+      { name: "Engineering Simulation & CFD", family: "hw", tools: "Ansys, finite element analysis",
+        levels: { 2013: 1, 2014: 1, 2015: 2, 2016: 2, 2017: 3, 2018: 3, 2019: 3, 2020: 3, 2021: 3, 2022: 2, 2023: 1, 2024: 1 } },
+      { name: "C++ & Desktop Apps", family: "sw", tools: "C++, Qt, Boost, multithreading",
+        levels: { 2022: 3, 2023: 4, 2024: 2 } },
+      { name: "Data Engineering & Streaming", family: "data", tools: "SQL, TimescaleDB, Redis, Celery, Kafka, Docker",
+        levels: { 2022: 1, 2023: 2, 2024: 2, 2025: 2, 2026: 2 } },
+      { name: "Python & Full-stack Web Apps", family: "sw", tools: "Python, JavaScript, React, Flask, Plotly Dash, Socket.IO",
+        levels: { 2023: 2, 2024: 4, 2025: 8, 2026: 8 } }
     ]
   };
 
-  var LEVEL = { 1: "Occasional use", 2: "Regular use", 3: "Core skill" };
+  function share(v) { return Math.round(v / DATA.total * 100) + "% of my time"; }
+  var maxLevel = 1;
+  DATA.lanes.forEach(function (l) { for (var y in l.levels) maxLevel = Math.max(maxLevel, l.levels[y]); });
   var NS = "http://www.w3.org/2000/svg";
 
   var root = document.querySelector("[data-skills-timeline]");
@@ -70,19 +69,32 @@
     return ys.length ? ys[0] + "–" + (ys[ys.length - 1] >= now.getFullYear() ? "now" : ys[ys.length - 1]) : "";
   }
 
-  function eraAt(year) {
-    var mid = year + 0.5, hit = null;
-    DATA.eras.forEach(function (e) { if (mid >= e.start && mid < (e.end || present + 1)) hit = e; });
-    return hit;
+  function erasAt(year) {
+    var mid = year + 0.5;
+    return DATA.eras.filter(function (e) { return mid >= e.start && mid < (e.end || present + 1); });
+  }
+
+  // [2013, 2016, 2017, 2018] -> "2013, 2016–2018"
+  function ranges(ys) {
+    var out = [], s = ys[0], p = ys[0];
+    for (var i = 1; i <= ys.length; i++) {
+      if (i < ys.length && ys[i] === p + 1) { p = ys[i]; continue; }
+      var end = p >= now.getFullYear() ? "now" : p;
+      out.push(s === p ? String(end) : s + "–" + end);
+      s = p = ys[i];
+    }
+    return out.join(", ");
   }
 
   // Table view (accessible alternative)
   if (table) {
     DATA.lanes.forEach(function (l) {
-      var peak = Object.keys(l.levels).filter(function (y) { return l.levels[y] === 3; });
+      var ys = Object.keys(l.levels).map(Number).filter(function (y) { return l.levels[y] > 0; }).sort(function (a, b) { return a - b; });
+      var top = Math.max.apply(null, ys.map(function (y) { return l.levels[y]; }));
+      var peak = ys.filter(function (y) { return l.levels[y] === top; });
       var tr = document.createElement("tr");
       tr.innerHTML = "<th scope='row'>" + l.name + "</th><td>" + DATA.families[l.family] + "</td><td>" + yearsOf(l) +
-        "</td><td>" + (peak.length ? peak[0] + "–" + (+peak[peak.length - 1] >= now.getFullYear() ? "now" : peak[peak.length - 1]) : "–") +
+        "</td><td>" + Math.round(top / DATA.total * 100) + "% (" + ranges(peak) + ")" +
         "</td><td>" + l.tools + "</td>";
       table.appendChild(tr);
     });
@@ -99,8 +111,11 @@
     var nYears = to - DATA.from;
     var colW = (W - labelW - padR) / nYears;
     var rMax = Math.max(6, Math.min(11, colW * 0.42));
-    var radius = { 1: Math.max(4, rMax * 0.42), 2: Math.max(5.5, rMax * 0.7), 3: rMax };
-    var eraH = 26, eraGap = 18;
+    // circle area is proportional to share of time
+    var radius = function (v) { return Math.max(3.5, rMax * Math.sqrt(v / maxLevel)); };
+    var eraRows = 1 + Math.max.apply(null, DATA.eras.map(function (e) { return e.row || 0; }));
+    var eraRowH = 22, eraRowGap = 4;
+    var eraH = eraRows * eraRowH + (eraRows - 1) * eraRowGap, eraGap = 18;
     var laneLabelH = narrow ? 18 : 0;
     var laneH = Math.max(34, rMax * 2 + 14) + laneLabelH;
     var top = eraH + eraGap;
@@ -120,8 +135,9 @@
     DATA.eras.forEach(function (e) {
       var x0 = x(e.start) + 1, x1 = x(e.end || present) - 1;
       var g = el("g", { class: "stl__era stl__era--" + e.kind }, svg);
-      el("rect", { x: x0, y: 0, width: Math.max(2, x1 - x0), height: eraH, rx: 6 }, g);
-      var t = el("text", { x: x0 + 8, y: eraH / 2 + 4 }, g);
+      var ey = (e.row || 0) * (eraRowH + eraRowGap);
+      el("rect", { x: x0, y: ey, width: Math.max(2, x1 - x0), height: eraRowH, rx: 6 }, g);
+      var t = el("text", { x: x0 + 8, y: ey + eraRowH / 2 + 4 }, g);
       t.textContent = e.label;
       // fit label: shorten, then drop
       var avail = x1 - x0 - 12;
@@ -161,13 +177,13 @@
       }
       Object.keys(lane.levels).forEach(function (k) {
         var yr = +k, lv = lane.levels[k];
-        if (yr < DATA.from || yr >= to) return;
+        if (yr < DATA.from || yr >= to || !(lv > 0)) return;
         var c = el("circle", {
           class: "stl__dot stl__dot--" + lane.family + (drawn || reduceMotion ? "" : " is-pending"),
-          cx: x(yr) + colW / 2, cy: cy, r: radius[lv]
+          cx: x(yr) + colW / 2, cy: cy, r: radius(lv)
         }, svg);
         c.style.transitionDelay = (reduceMotion ? 0 : (yr - DATA.from) * 30 + i * 20) + "ms";
-        circles.push({ el: c, lane: lane, year: yr, level: lv, cx: x(yr) + colW / 2, cy: cy, r: radius[lv] });
+        circles.push({ el: c, lane: lane, year: yr, level: lv, cx: x(yr) + colW / 2, cy: cy, r: radius(lv) });
       });
     });
 
@@ -192,10 +208,10 @@
         d.el.classList.toggle("is-hot", d === best);
         d.el.classList.toggle("is-dim", d !== best && d.year !== best.year);
       });
-      var era = eraAt(best.year);
+      var eras = erasAt(best.year);
       tip.innerHTML = "<span class='stl__tip-k'><i class='stl__sw stl__sw--" + best.lane.family + "'></i>" + best.lane.name +
-        "</span><b>" + best.year + " · " + LEVEL[best.level] + "</b>" +
-        (era ? "<span class='stl__tip-era'>" + era.label + "</span>" : "") +
+        "</span><b>" + best.year + " · " + share(best.level) + "</b>" +
+        (eras.length ? "<span class='stl__tip-era'>" + eras.map(function (e) { return e.label; }).join(", ") + "</span>" : "") +
         "<span class='stl__tip-tools'>" + best.lane.tools + "</span>";
       tip.hidden = false;
       var tw = tip.offsetWidth, th = tip.offsetHeight;
