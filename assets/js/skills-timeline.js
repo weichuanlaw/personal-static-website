@@ -23,7 +23,8 @@
     families: {
       hw: "Robotics & hardware",
       sw: "Software & web",
-      data: "Data & cloud"
+      data: "Data & cloud",
+      side: "Side project"
     },
     lanes: [
       // ordered by when each skill was most used, so the circles step diagonally
@@ -39,12 +40,20 @@
         levels: { 2022: 1, 2023: 2, 2024: 2, 2025: 2, 2026: 2 } },
       { name: "Python & Full-stack Web Apps", family: "sw", tools: "Python, JavaScript, React, Flask, Plotly Dash, Socket.IO",
         levels: { 2023: 2, 2024: 4, 2025: 8, 2026: 8 } }
+    ],
+    // side projects in personal time: drawn separately below the main lanes and
+    // NOT counted in the yearly total (same 0-10 scale, for circle size only)
+    side: [
+      { name: "Stock Screening App (C++ / Qt)", family: "side", tools: "C++, Qt, technical indicators, backtesting, time-series analysis",
+        levels: { 2016: 2, 2017: 2, 2018: 2, 2019: 2, 2020: 2, 2021: 2, 2022: 2, 2023: 2, 2024: 1 } }
     ]
   };
+  DATA.side.forEach(function (l) { l.side = true; });
+  var ROWS = DATA.lanes.concat(DATA.side);
 
-  function share(v) { return Math.round(v / DATA.total * 100) + "% of my time"; }
+  function share(v, lane) { return lane && lane.side ? "Side project, personal time" : Math.round(v / DATA.total * 100) + "% of my time"; }
   var maxLevel = 1;
-  DATA.lanes.forEach(function (l) { for (var y in l.levels) maxLevel = Math.max(maxLevel, l.levels[y]); });
+  ROWS.forEach(function (l) { for (var y in l.levels) maxLevel = Math.max(maxLevel, l.levels[y]); });
   var NS = "http://www.w3.org/2000/svg";
 
   var root = document.querySelector("[data-skills-timeline]");
@@ -88,13 +97,13 @@
 
   // Table view (accessible alternative)
   if (table) {
-    DATA.lanes.forEach(function (l) {
+    ROWS.forEach(function (l) {
       var ys = Object.keys(l.levels).map(Number).filter(function (y) { return l.levels[y] > 0; }).sort(function (a, b) { return a - b; });
       var top = Math.max.apply(null, ys.map(function (y) { return l.levels[y]; }));
       var peak = ys.filter(function (y) { return l.levels[y] === top; });
       var tr = document.createElement("tr");
       tr.innerHTML = "<th scope='row'>" + l.name + "</th><td>" + DATA.families[l.family] + "</td><td>" + yearsOf(l) +
-        "</td><td>" + Math.round(top / DATA.total * 100) + "% (" + ranges(peak) + ")" +
+        "</td><td>" + (l.side ? "Side project, personal time" : Math.round(top / DATA.total * 100) + "% (" + ranges(peak) + ")") +
         "</td><td>" + l.tools + "</td>";
       table.appendChild(tr);
     });
@@ -120,7 +129,10 @@
     var laneH = Math.max(34, rMax * 2 + 14) + laneLabelH;
     var top = eraH + eraGap;
     var axisH = 28;
-    var H = top + DATA.lanes.length * laneH + axisH;
+    var sideGap = DATA.side.length ? 30 : 0; // divider + caption above side-project lanes
+    var lanesH = ROWS.length * laneH + sideGap;
+    var laneY = function (i) { return top + i * laneH + (i >= DATA.lanes.length ? sideGap : 0); };
+    var H = top + lanesH + axisH;
     var x = function (yr) { return labelW + (yr - DATA.from) * colW; };
 
     plot.innerHTML = "";
@@ -129,7 +141,7 @@
       "aria-label": "Bubble timeline of skillsets used from " + DATA.from + " to now. A table version follows." }, plot);
 
     // column highlight (hover)
-    var colHi = el("rect", { class: "stl__colhi", x: 0, y: top - 6, width: colW, height: DATA.lanes.length * laneH + 6, rx: 6 }, svg);
+    var colHi = el("rect", { class: "stl__colhi", x: 0, y: top - 6, width: colW, height: lanesH + 6, rx: 6 }, svg);
 
     // eras
     DATA.eras.forEach(function (e) {
@@ -152,7 +164,15 @@
     });
 
     // year gridlines + axis
-    var axisY = top + DATA.lanes.length * laneH + 18;
+    var axisY = top + lanesH + 18;
+
+    // side-project divider
+    if (DATA.side.length) {
+      var dy = top + DATA.lanes.length * laneH + 6;
+      el("line", { class: "stl__divider", x1: 0, x2: W - padR, y1: dy, y2: dy }, svg);
+      el("text", { class: "stl__divider-label", x: 0, y: dy + 17 }, svg).textContent =
+        "Side projects (personal time, not counted above)";
+    }
     var step = colW < 22 ? 4 : colW < 36 ? 2 : 1;
     for (var yr = DATA.from; yr < to; yr++) {
       if ((yr - DATA.from) % step === 0 || yr === to - 1) {
@@ -162,8 +182,8 @@
     }
 
     // lanes
-    DATA.lanes.forEach(function (lane, i) {
-      var y0 = top + i * laneH;
+    ROWS.forEach(function (lane, i) {
+      var y0 = laneY(i);
       var cy = y0 + laneLabelH + (laneH - laneLabelH) / 2;
       el("line", { class: "stl__lane", x1: labelW, x2: W - padR, y1: cy, y2: cy }, svg);
       var name = el("text", { class: "stl__label", x: narrow ? 0 : 0, y: narrow ? y0 + 12 : cy + 4 }, svg);
@@ -210,7 +230,7 @@
       });
       var eras = erasAt(best.year);
       tip.innerHTML = "<span class='stl__tip-k'><i class='stl__sw stl__sw--" + best.lane.family + "'></i>" + best.lane.name +
-        "</span><b>" + best.year + " · " + share(best.level) + "</b>" +
+        "</span><b>" + best.year + " · " + share(best.level, best.lane) + "</b>" +
         (eras.length ? "<span class='stl__tip-era'>" + eras.map(function (e) { return e.label; }).join(", ") + "</span>" : "") +
         "<span class='stl__tip-tools'>" + best.lane.tools + "</span>";
       tip.hidden = false;
