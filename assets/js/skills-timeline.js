@@ -31,21 +31,21 @@
       { name: "Automation & Control", family: "hw", tools: "Mechatronics, sensors, automation, PLCs, control systems, embedded systems",
         levels: { 2013: 2, 2014: 5, 2015: 3, 2016: 1 } },
       { name: "Mechanical Design & CAD", family: "hw", tools: "SolidWorks, mechanism design, prototyping, part assembly, 3D printing",
-        levels: { 2013: 7, 2014: 4, 2015: 5, 2016: 7, 2017: 7, 2018: 7, 2019: 7, 2020: 7, 2021: 7, 2022: 4, 2023: 1, 2024: 1 } },
+        levels: { 2013: 7, 2014: 4, 2015: 5, 2016: 7, 2017: 7, 2018: 7, 2019: 7, 2020: 7, 2021: 7, 2022: 4, 2023: 1 } },
       { name: "Engineering Simulation & CFD", family: "hw", tools: "Ansys, finite element analysis",
-        levels: { 2013: 1, 2014: 1, 2015: 2, 2016: 2, 2017: 3, 2018: 3, 2019: 3, 2020: 3, 2021: 3, 2022: 2, 2023: 1, 2024: 1 } },
+        levels: { 2013: 1, 2014: 1, 2015: 2, 2016: 2, 2017: 3, 2018: 3, 2019: 3, 2020: 3, 2021: 3, 2022: 2, 2023: 1 } },
       { name: "C++ & Desktop Apps", family: "sw", tools: "C++, Qt, Boost, multithreading",
-        levels: { 2022: 3, 2023: 4, 2024: 2 } },
+        levels: { 2022: 3, 2023: 4, 2024: 3 } },
       { name: "Data Engineering & Streaming", family: "data", tools: "SQL, TimescaleDB, Redis, Celery, Kafka, Docker",
         levels: { 2022: 1, 2023: 2, 2024: 2, 2025: 2, 2026: 2 } },
       { name: "Python & Full-stack Web Apps", family: "sw", tools: "Python, JavaScript, React, Flask, Plotly Dash, Socket.IO",
-        levels: { 2023: 2, 2024: 4, 2025: 8, 2026: 8 } }
+        levels: { 2023: 2, 2024: 5, 2025: 8, 2026: 8 } }
     ],
     // side projects in personal time: drawn separately below the main lanes and
     // NOT counted in the yearly total (same 0-10 scale, for circle size only)
     side: [
       { name: "Stock Screening App (C++ / Qt)", family: "side", tools: "C++, Qt, technical indicators, backtesting, time-series analysis",
-        levels: { 2016: 2, 2017: 2, 2018: 2, 2019: 2, 2020: 2, 2021: 2, 2022: 2, 2023: 2, 2024: 1 } }
+        levels: { 2016: 1, 2017: 2, 2018: 2, 2019: 2, 2020: 2, 2021: 2, 2022: 2, 2023: 1, 2024: 1 } }
     ]
   };
   DATA.side.forEach(function (l) { l.side = true; });
@@ -119,9 +119,10 @@
     var padR = 8;
     var nYears = to - DATA.from;
     var colW = (W - labelW - padR) / nYears;
-    var rMax = Math.max(6, Math.min(11, colW * 0.42));
-    // circle area is proportional to share of time
-    var radius = function (v) { return Math.max(3.5, rMax * Math.sqrt(v / maxLevel)); };
+    var rMax = Math.max(9, Math.min(15, colW * 0.46));
+    // circle area is proportional to share of time (floor keeps the number inside legible)
+    var rMin = 7;
+    var radius = function (v) { return Math.max(rMin, rMax * Math.sqrt(v / maxLevel)); };
     var eraRows = 1 + Math.max.apply(null, DATA.eras.map(function (e) { return e.row || 0; }));
     var eraRowH = 22, eraRowGap = 4;
     var eraH = eraRows * eraRowH + (eraRows - 1) * eraRowGap, eraGap = 18;
@@ -202,8 +203,17 @@
           class: "stl__dot stl__dot--" + lane.family + (drawn || reduceMotion ? "" : " is-pending"),
           cx: x(yr) + colW / 2, cy: cy, r: radius(lv)
         }, svg);
-        c.style.transitionDelay = (reduceMotion ? 0 : (yr - DATA.from) * 30 + i * 20) + "ms";
-        circles.push({ el: c, lane: lane, year: yr, level: lv, cx: x(yr) + colW / 2, cy: cy, r: radius(lv) });
+        var delay = (reduceMotion ? 0 : (yr - DATA.from) * 30 + i * 20) + "ms";
+        c.style.transitionDelay = delay;
+        var r = radius(lv);
+        var num = el("text", {
+          class: "stl__num" + (drawn || reduceMotion ? "" : " is-pending"),
+          x: x(yr) + colW / 2, y: cy, "text-anchor": "middle", "dominant-baseline": "central",
+          "font-size": Math.max(9, Math.min(13, r * 0.95)).toFixed(1), "aria-hidden": "true"
+        }, svg);
+        num.textContent = lv;
+        num.style.transitionDelay = delay;
+        circles.push({ el: c, num: num, lane: lane, year: yr, level: lv, cx: x(yr) + colW / 2, cy: cy, r: r });
       });
     });
 
@@ -211,7 +221,7 @@
     function hide() {
       tip.hidden = true;
       colHi.classList.remove("is-on");
-      circles.forEach(function (d) { d.el.classList.remove("is-hot", "is-dim"); });
+      circles.forEach(function (d) { d.el.classList.remove("is-hot", "is-dim"); d.num.classList.remove("is-dim"); });
     }
     function show(evt) {
       var box = svg.getBoundingClientRect();
@@ -227,6 +237,7 @@
       circles.forEach(function (d) {
         d.el.classList.toggle("is-hot", d === best);
         d.el.classList.toggle("is-dim", d !== best && d.year !== best.year);
+        d.num.classList.toggle("is-dim", d !== best && d.year !== best.year);
       });
       var eras = erasAt(best.year);
       tip.innerHTML = "<span class='stl__tip-k'><i class='stl__sw stl__sw--" + best.lane.family + "'></i>" + best.lane.name +
@@ -248,7 +259,7 @@
 
   function animateIn() {
     drawn = true;
-    circles.forEach(function (d) { d.el.classList.remove("is-pending"); });
+    circles.forEach(function (d) { d.el.classList.remove("is-pending"); d.num.classList.remove("is-pending"); });
   }
 
   render();

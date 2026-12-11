@@ -486,6 +486,11 @@ figcaption { margin-top: 14px; color: var(--text-faint); font-size: .9rem; text-
 .stl__dot.is-pending { transform: scale(0); }
 .stl__dot.is-dim { opacity: .35; }
 .stl__dot.is-hot { stroke: var(--text); }
+.stl__num { fill: #fff; font-family: var(--font-mono); font-weight: 700; pointer-events: none; user-select: none;
+  transform-box: fill-box; transform-origin: center; transition: transform .45s cubic-bezier(.2,.8,.2,1.2), opacity .2s; }
+.stl__num.is-pending { transform: scale(0); }
+.stl__num.is-dim { opacity: .35; }
+@media (forced-colors: active) { .stl__num { fill: CanvasText; } }
 .stl__tip { position: absolute; z-index: 5; pointer-events: none; display: grid; gap: 3px; max-width: 240px; padding: 10px 12px; border-radius: 12px;
   background: var(--surface-solid); border: 1px solid var(--border-strong); box-shadow: var(--shadow-md); font-size: .82rem; color: var(--text-muted); }
 .stl__tip[hidden] { display: none; }
@@ -623,6 +628,11 @@ figcaption { margin-top: 14px; color: var(--text-faint); font-size: .9rem; text-
 .prose p { color: var(--text-muted); }
 .prose figure { margin: 30px 0 34px; }
 .prose figure .zoomable { border: 1px solid var(--border); background: var(--surface-solid); box-shadow: var(--shadow-md); }
+/* side-by-side figures: each figure's width grows in proportion to its image
+   aspect ratio (--ar = width / height), so both images render at the same height */
+.prose .fig-pair { display: flex; align-items: flex-start; gap: 18px; margin: 30px 0 34px; }
+.prose .fig-pair figure { margin: 0; flex: var(--ar, 1) 1 0; min-width: 0; }
+@media (max-width: 640px) { .prose .fig-pair { flex-direction: column; } .prose .fig-pair figure { flex: none; width: 100%; } }
 .prose ul.list { padding-left: 0; list-style: none; display: grid; gap: 10px; margin: 0 0 1.2em; }
 .prose ul.list li { position: relative; padding-left: 26px; color: var(--text-muted); }
 .prose ul.list li::before { content: ""; position: absolute; left: 4px; top: .7em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); }

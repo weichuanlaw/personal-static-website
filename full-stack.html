@@ -58,17 +58,13 @@
         <ol>
           <li><a href="#contributions">Key Contributions</a></li>
           <li><a href="#architecture">System Architecture</a></li>
-          <li class="toc__sub"><a href="#presentation">Presentation Layer</a></li>
-          <li class="toc__sub"><a href="#application">Application Layer</a></li>
-          <li class="toc__sub"><a href="#data">Data Layer</a></li>
+          <li class="toc__sub"><a href="#layers">Three-Tier Design</a></li>
           <li class="toc__sub"><a href="#interfaces">Real-Time Data Interfaces</a></li>
-          <li><a href="#deployment">Platform Deployment</a></li>
+          <li><a href="#deployment">Platform Features</a></li>
           <li class="toc__sub"><a href="#visualization">3D Visualization</a></li>
           <li class="toc__sub"><a href="#analytics">Time-Series Analytics</a></li>
-          <li class="toc__sub"><a href="#ml-training">ML Model Training</a></li>
-          <li class="toc__sub"><a href="#ml-inference">ML Model Inference</a></li>
+          <li class="toc__sub"><a href="#ml">ML Training &amp; Inference</a></li>
           <li class="toc__sub"><a href="#database">Database Management</a></li>
-          <li class="toc__sub"><a href="#validation">Validation</a></li>
         </ol>
       </aside>
 
@@ -83,7 +79,7 @@
             <div class="card reveal"><h4><span>03</span>Machine Learning Pipeline Integration</h4>
               <p>Integrated virtual sensing machine learning models through ETL pipelines featuring sliding-window buffering, asynchronous training and inference, and persistent Docker volume storage to support both real-time and offline execution.</p></div>
             <div class="card reveal" style="--d:.05s"><h4><span>04</span>3D Visualization and Data Synchronization</h4>
-              <p>Enhanced a Unity-based 3D visualization module with real-time WebSocket streaming, enabling synchronized visualization of structural motion, wave dynamics, and fatigue mapping aligned with sensor data.</p></div>
+              <p>Enhanced a Unity-based 3D visualization module with real-time WebSocket streaming, enabling synchronized visualization of platform motion, reconstructed wave fields, and mooring fatigue aligned with sensor data.</p></div>
             <div class="card reveal"><h4><span>05</span>Full Technical Ownership</h4>
               <p>Solely responsible for system architecture, cloud deployment, debugging, and performance optimization across data acquisition, machine learning services, visualization, and infrastructure layers.</p></div>
           </div>
@@ -91,7 +87,7 @@
 
         <section id="architecture">
           <h2 class="reveal">System Architecture</h2>
-          <p class="reveal">The platform is deployed using Docker containers and follows a three-tier architecture comprising presentation, application, and data layers. This separation of concerns improves scalability, maintainability, and operational efficiency. A demonstration of the web-based Digital Twin platform can be viewed
+          <p class="reveal">The platform runs as a set of Docker containers in a three-tier architecture (presentation, application, data), so each tier can be scaled and maintained on its own. A demo of the platform can be viewed
             <a class="inline-link" href="https://1drv.ms/v/c/d893771471b95466/IQDlO9APNBDETYY39Iz1fNQEAbRHH8MXaoVq-iSZSlSxXxM?e=Mg5T22" target="_blank" rel="noopener">here <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>.</p>
 
           <figure class="reveal">
@@ -100,39 +96,34 @@
             <figcaption>Figure 1. System Architecture Overview.</figcaption>
           </figure>
 
-          <h3 id="presentation" class="reveal">Presentation Layer</h3>
-          <p class="reveal">The top layer consists of a React-based web application providing the user interface. It includes: (i) a WebGL-based 3D visualization component (Unity) for real-time and offline rendering of platform geometry, mooring lines, and wave surfaces; (ii) a machine learning interface to configure training, manage batch predictions, and monitor performance; (iii) a data management module for uploading, organizing, and maintaining time-series datasets; and (iv) an embedded Grafana dashboard for multi-channel data visualization. The frontend streams data in real-time via Socket.IO and handles RESTful API calls for data management and file transfer.</p>
-
-          <h3 id="application" class="reveal">Application Layer</h3>
-          <p class="reveal">The middle layer manages all computational logic and orchestration, comprising a Flask backend and a Celery worker pool. Flask handles HTTP requests, manages WebSocket connections, and dispatches asynchronous tasks to Celery workers. The worker pool includes a default worker for general-purpose tasks, GPU-accelerated workers for real-time PyTorch and MATLAB model training/inference, and a dedicated wave simulation worker for field reconstruction. This design ensures scalable, parallel execution of compute-intensive workloads.</p>
-
-          <h3 id="data" class="reveal">Data Layer</h3>
-          <p class="reveal">The foundation layer provides persistent storage and messaging infrastructure. Redis functions as both the Celery message broker and a cache for frequently accessed data. TimescaleDB (PostgreSQL extension) stores timestamped measurements, including six motion channels, mooring line tensions, operational parameters, and virtual sensing predictions. Docker volumes store ML model artifacts (.pt, .mat), inference outputs, wave field reconstructions, system configuration files, and temporary uploads, ensuring data persistence across container restarts.</p>
+          <h3 id="layers" class="reveal">Three-Tier Design</h3>
+          <ul class="list reveal">
+            <li><strong>Presentation:</strong> a React app with an embedded Unity WebGL 3D view, ML training and inference dashboards, data management, and Grafana panels. Live data arrives over Socket.IO, and data management uses REST.</li>
+            <li><strong>Application:</strong> a Flask API and WebSocket server that hands heavy work to a Celery pool: a general-purpose worker, GPU workers for PyTorch and MATLAB training and inference, and a dedicated worker for wave-field reconstruction.</li>
+            <li><strong>Data:</strong> TimescaleDB for time-series measurements and predictions, Redis as the Celery broker and cache, and Docker volumes for model artifacts (.pt, .mat), outputs, and configuration.</li>
+          </ul>
 
           <h3 id="interfaces" class="reveal">Real-Time Data Interfaces</h3>
-          <p class="reveal">The system receives live data from multiple external sources:</p>
+          <p class="reveal">During ocean basin tests, the platform ingests live data from several instrument systems:</p>
           <ul class="list reveal">
-            <li>6-DOF platform motion from Qualisys Motion Capture via TCP/IP</li>
-            <li>Load cells at mooring line fairleads via TCP/IP</li>
-            <li>Turbine rotor speed via TCP/IP</li>
-            <li>Wave probe systems delivering multi-channel UDP datagrams</li>
+            <li>6-DOF platform motion from Qualisys Motion Capture (TCP/IP)</li>
+            <li>Mooring line tensions from fairlead load cells (TCP/IP)</li>
+            <li>Turbine rotor speed (TCP/IP)</li>
+            <li>Multi-channel wave probe data (UDP)</li>
           </ul>
-          <p class="reveal">These interfaces feed directly into the data platform, supporting real-time ingestion, ETL processing, and visualization.</p>
         </section>
 
         <section id="deployment">
-          <h2 class="reveal">Deployment of the Digital Twin Platform</h2>
+          <h2 class="reveal">Platform Features</h2>
 
           <h3 id="visualization" class="reveal">3D Visualization &amp; Mooring Fatigue</h3>
-          <p class="reveal">In Figure 2, wave probe measurements, platform motions, mooring line tensions, and turbine rotor speeds are streamed simultaneously into the 3D visualization module, enabling real-time rendering of both the wave field and the platform's structural response.</p>
-          <p class="reveal">Through the control panel, users can visualize mooring line fatigue levels. Each catenary mooring line is equipped with a color-coded indicator bar (green → yellow → red) that represents fatigue damage accumulation and provides immediate awareness of potential failure risk.</p>
-          <p class="reveal">The interface also allows comparison between measured (blue) and virtual-sensed (red) mooring line tensions to evaluate the accuracy of the machine learning model. The virtual-sensing module estimates mooring line tensions from platform motion data using a Temporal Convolutional Network (TCN). In addition, the anchor depth can be switched between 200 m and 60 m to match the two basin test conditions.</p>
+          <p class="reveal">Wave probe, platform motion, mooring tension and rotor speed data stream simultaneously into the Unity view, which renders the reconstructed wave field and the platform's response in real time (Figure 2). Each mooring line has a green-to-red indicator of accumulated fatigue damage. Measured (blue) and virtual-sensed (red) tensions are overlaid to show the accuracy of the Temporal Convolutional Network (TCN), which estimates tensions from platform motion. Anchor depth can be switched between 200 m and 60 m to match the two basin test setups.</p>
           <figure class="reveal">
             <a class="zoomable" href="assets/images/fs-3d-fatigue.webp" data-lightbox="fs" data-caption="Figure 2. Measured (blue) and virtual-sensing (red) mooring loads with fatigue levels">
               <img src="assets/images/fs-3d-fatigue.webp" alt="3D visualization of the floating wind turbine with mooring fatigue indicators" width="2000" height="1179" loading="lazy"></a>
             <figcaption>Figure 2. Measured (blue) and virtual-sensing (red) mooring loads with fatigue levels.</figcaption>
           </figure>
-          <p class="reveal">Additionally, users can double-click on a specific component to zoom in and view detailed information presented in a 2D graph. The selected component is highlighted in red, and pressing the ESC key restores the previous view and hides the detailed display. Figure 3 illustrates the blade hub selected and highlighted in red, with its associated information, such as rotational speed, displayed in a 2D graph at the bottom left.</p>
+          <p class="reveal">Double-clicking a component highlights it and opens a 2D detail graph of its data, such as rotor speed for the blade hub (Figure 3).</p>
           <figure class="reveal">
             <a class="zoomable" href="assets/images/fs-3d-zoom.webp" data-lightbox="fs" data-caption="Figure 3. Zoom-in view of blade hub with 2D detail graph">
               <img src="assets/images/fs-3d-zoom.webp" alt="Zoomed-in view of the turbine blade hub with a detail graph" width="2000" height="1192" loading="lazy"></a>
@@ -140,31 +131,28 @@
           </figure>
 
           <h3 id="analytics" class="reveal">Time-Series Analytics Dashboard</h3>
-          <p class="reveal">The time-series analytics dashboard, shown in Figure 4, supports both real-time visualization and offline playback analysis using Grafana. It presents historical sensor and wave probe data stored in the PostgreSQL database, as well as live data streamed via WebSocket. Beyond visualization, Grafana enables interactive data exploration through customizable dashboards, time-range selection, variable filtering, and multi-panel comparisons. It also supports alert configuration for threshold-based monitoring, annotation of key events, and user access control for role-based data management.</p>
+          <p class="reveal">Embedded Grafana dashboards show live data streamed over WebSocket alongside historical records from TimescaleDB, so the same panels serve both live monitoring and offline replay analysis (Figure 4).</p>
           <figure class="reveal">
             <a class="zoomable" href="assets/images/fs-grafana.webp" data-lightbox="fs" data-caption="Figure 4. Time-series analytics dashboard">
               <img src="assets/images/fs-grafana.webp" alt="Grafana time-series analytics dashboard" width="2000" height="1070" loading="lazy"></a>
             <figcaption>Figure 4. Time-series Analytics Dashboard.</figcaption>
           </figure>
 
-          <h3 id="ml-training" class="reveal">Machine Learning Model Training Dashboard</h3>
-          <p class="reveal">The Machine Learning Model Training Dashboard, shown in Figure 5, supports the development of virtual sensing models for estimating mooring line loads at the fairlead. The training workflow accommodates both Python-based and MATLAB-based machine learning frameworks. For MATLAB-based workflows, the MATLAB Engine API for Python is utilized within the Flask backend to execute model training and virtual sensing routines.</p>
-          <p class="reveal">To initiate training, users first upload and select the desired machine learning model structure. The model structure defines the architecture and training configuration, including the number of layers, loss function, number of epochs, optimizer settings, and other hyperparameters. After specifying the model name, selecting the training database, defining the input and output variables, and setting the data range for training, the machine learning model training process can be initiated. When the training process begins, the system checks whether an existing model is available for retraining. If a previous model exists, it is retrieved from the Docker volume and used as the initial state for retraining. Otherwise, a new machine learning model is initialized.</p>
-          <figure class="reveal">
-            <a class="zoomable" href="assets/images/fs-ml-training.webp" data-lightbox="fs" data-caption="Figure 5. Machine learning model training dashboard">
-              <img src="assets/images/fs-ml-training.webp" alt="Machine learning model training dashboard" width="1918" height="1031" loading="lazy"></a>
-            <figcaption>Figure 5. Machine Learning Model Training Dashboard.</figcaption>
-          </figure>
-          <p class="reveal">A dedicated log window displays the model training progress, including the current iteration, elapsed time, RMSE, loss values, and other relevant metrics, as illustrated in Figure 6. Upon completion of the training task, a notification snackbar appears to inform the user, and the trained model is saved to the Docker volume for future deployment or retraining.</p>
-          <figure class="reveal">
-            <a class="zoomable" href="assets/images/fs-ml-training-log.webp" data-lightbox="fs" data-caption="Figure 6. Training progress log window">
-              <img src="assets/images/fs-ml-training-log.webp" alt="Training progress log window" width="1919" height="1139" loading="lazy"></a>
-            <figcaption>Figure 6. Training Progress Log Window.</figcaption>
-          </figure>
-
-          <h3 id="ml-inference" class="reveal">Machine Learning Model Inference Dashboard</h3>
-          <p class="reveal">The Machine Learning Model Inference Dashboard, shown in Figure 7, enables performance verification of virtual sensing models for estimating mooring line loads. The dashboard supports both externally uploaded models and models trained through the Machine Learning Model Training Dashboard.</p>
-          <p class="reveal">To initiate inference, users select the desired machine learning model, specify the database containing the evaluation dataset, define the relevant input and output data columns, and set the data range for the inference process. The selected input variables are fed into the model to generate predictions, while the corresponding measured outputs serve as ground truth for performance evaluation and comparison. The dashboard provides quantitative assessment of model accuracy by comparing predicted and measured values, facilitating validation and benchmarking. Inference results can also be stored in the database for subsequent analysis and visualization.</p>
+          <h3 id="ml" class="reveal">Machine Learning Training &amp; Inference</h3>
+          <p class="reveal">The training dashboard runs Python (PyTorch) and MATLAB (via the MATLAB Engine API) virtual sensing models as asynchronous Celery jobs. Users upload a model definition, choose the dataset, input/output channels and time range, and launch training. Training progress streams to a live log (Figure 6). If a model already exists, it is loaded from the Docker volume and retraining continues from its last state.</p>
+          <div class="fig-pair reveal">
+            <figure style="--ar: 1.860">
+              <a class="zoomable" href="assets/images/fs-ml-training.webp" data-lightbox="fs" data-caption="Figure 5. Machine learning model training dashboard">
+                <img src="assets/images/fs-ml-training.webp" alt="Machine learning model training dashboard" width="1918" height="1031" loading="lazy"></a>
+              <figcaption>Figure 5. Model Training Dashboard.</figcaption>
+            </figure>
+            <figure style="--ar: 1.685">
+              <a class="zoomable" href="assets/images/fs-ml-training-log.webp" data-lightbox="fs" data-caption="Figure 6. Training progress log window">
+                <img src="assets/images/fs-ml-training-log.webp" alt="Training progress log window" width="1919" height="1139" loading="lazy"></a>
+              <figcaption>Figure 6. Training Progress Log.</figcaption>
+            </figure>
+          </div>
+          <p class="reveal">The inference dashboard runs offline inference to evaluate a model (Figure 7). Users select a trained or uploaded model and the database holding both its input channels and the measured ground-truth outputs. The model estimates the outputs from the inputs, and the estimates are compared against the ground truth. Results can also be saved to the database for later analysis.</p>
           <figure class="reveal">
             <a class="zoomable" href="assets/images/fs-ml-inference.webp" data-lightbox="fs" data-caption="Figure 7. Machine learning model inference dashboard">
               <img src="assets/images/fs-ml-inference.webp" alt="Machine learning model inference dashboard" width="1918" height="1031" loading="lazy"></a>
@@ -172,7 +160,7 @@
           </figure>
 
           <h3 id="database" class="reveal">Database Management Dashboard</h3>
-          <p class="reveal">Figure 8 illustrates the Database Management Dashboard, which provides a centralized interface for administering PostgreSQL databases. The dashboard displays a list of available databases, allowing users to rename databases, mark them as favorites for quick access, and export data locally in CSV format. It also supports uploading CSV files to populate or update database records. In addition, individual data entries can be modified or deleted directly through the dashboard, providing comprehensive control over the stored datasets. Alternatively, users may access and manage the databases through Adminer, which offers a web-based interface for direct database administration.</p>
+          <p class="reveal">A built-in dashboard handles routine data management: browsing datasets, importing and exporting CSV, and editing records. Adminer is also available for direct database access (Figure 8).</p>
           <figure class="reveal">
             <a class="zoomable" href="assets/images/fs-database.webp" data-lightbox="fs" data-caption="Figure 8. Database management dashboard">
               <img src="assets/images/fs-database.webp" alt="Database management dashboard" width="1918" height="1030" loading="lazy"></a>
