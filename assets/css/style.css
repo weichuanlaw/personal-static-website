@@ -316,6 +316,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .section__head--center { margin-inline: auto; text-align: center; }
 .section__head--center .eyebrow::after, .contact .eyebrow::after { content: ""; width: 28px; height: 1px; background: currentColor; opacity: .7; }
 .section__title { font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 700; letter-spacing: -.035em; margin: 14px 0 16px; }
+.section__title .year { font-size: .5em; font-weight: 400; color: var(--text-faint); letter-spacing: 0; margin-left: .3em; }
 .section__intro { color: var(--text-muted); font-size: 1.1rem; margin: 0; }
 
 /* Cards */
@@ -623,6 +624,7 @@ figcaption { margin-top: 14px; color: var(--text-faint); font-size: .9rem; text-
 .prose > section { padding-bottom: 28px; margin-bottom: 44px; border-bottom: 1px solid var(--border); }
 .prose > section:last-child { border-bottom: 0; }
 .prose h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 700; letter-spacing: -.03em; margin-bottom: 20px; }
+.prose h2 .year { font-size: .55em; font-weight: 400; color: var(--text-faint); letter-spacing: 0; margin-left: .3em; }
 .prose h3 { font-size: 1.3rem; margin: 40px 0 14px; display: flex; align-items: center; gap: 12px; }
 .prose h3::before { content: ""; width: 8px; height: 8px; border-radius: 3px; background: var(--grad); flex: none; transform: rotate(45deg); }
 .prose p { color: var(--text-muted); }

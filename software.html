@@ -51,52 +51,21 @@
       <aside class="toc" aria-label="On this page">
         <p class="toc__title">Projects</p>
         <ol>
-          <li><a href="#stock-screener">Stock Screening Application</a></li>
-          <li><a href="#stock-ml">Stock Price Prediction (ML)</a></li>
-          <li><a href="#upper-limb-app">Upper Limb Exoskeleton App</a></li>
           <li><a href="#lower-limb-app">Lower Limb Exoskeleton App</a></li>
-          <li><a href="#wheelchair">Wheelchair Teleoperation UI</a></li>
           <li><a href="#simulation">Upper Limb Exoskeleton Simulation</a></li>
           <li class="toc__sub"><a href="#rviz">RViz</a></li>
           <li class="toc__sub"><a href="#gazebo">Gazebo</a></li>
           <li class="toc__sub"><a href="#mujoco">MuJoCo</a></li>
+          <li><a href="#wheelchair">Wheelchair Teleoperation UI</a></li>
+          <li><a href="#upper-limb-app">Upper Limb Exoskeleton App</a></li>
+          <li><a href="#stock-screener">Stock Screening Application</a></li>
+          <li><a href="#stock-ml">Stock Price Prediction (ML)</a></li>
         </ol>
       </aside>
 
       <article class="prose">
-        <section id="stock-screener">
-          <h2 class="reveal">Stock Screening Application</h2>
-          <div class="chips entry__tags reveal"><span class="chip chip--outline">C++</span><span class="chip chip--outline">Qt</span><span class="chip chip--outline">Backtesting</span><span class="chip chip--outline">Time-series analysis</span></div>
-          <figure class="reveal">
-            <a class="zoomable" href="assets/images/sw-stock-screener.webp" data-lightbox="sw" data-caption="Stock Screening Application (C++ / Qt)">
-              <img src="assets/images/sw-stock-screener.webp" alt="Screenshot of the stock screening desktop application" width="1917" height="777" loading="lazy"></a>
-          </figure>
-          <p class="reveal">I independently developed this desktop application in C++ using the Qt framework starting in 2016 to strengthen my C++ engineering skills and explore quantitative analysis of financial markets. The system was continuously improved over five years during personal time and demonstrates several capabilities including chart visualization, technical indicator analysis, and experimentation with simple quantitative trading strategies.</p>
-          <p class="reveal">The application includes automated data ingestion of publicly available historical market data from sources such as SGX and Yahoo Finance, enabling large-scale time-series analysis and backtesting. It supports backtesting across 38 technical indicators, allowing experimentation with parameter configurations and evaluation of potential trading strategies.</p>
-          <a class="btn btn--ghost btn--sm reveal" href="https://1drv.ms/v/c/d893771471b95466/IQDR80LGyEpMT46fj4IzHxcrAWNcNDyTNAyYCFSw5Z1uZD4?e=xySwZF" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Watch video demo</a>
-        </section>
-
-        <section id="stock-ml">
-          <h2 class="reveal">Stock Price Prediction using Machine Learning</h2>
-          <div class="chips entry__tags reveal"><span class="chip chip--outline">Python</span><span class="chip chip--outline">TensorFlow</span><span class="chip chip--outline">Keras</span><span class="chip chip--outline">Scikit-learn</span><span class="chip chip--outline">LSTM</span><span class="chip chip--outline">pandas</span></div>
-          <p class="reveal">To further develop my Python and machine learning skills, I built a prototype system to explore stock price prediction using historical data collected from the stock screening application. The project utilizes modern machine learning frameworks including TensorFlow, Keras, and Scikit-learn to experiment with regression, classification, and LSTM models for time-series forecasting. Data preprocessing, cleaning, and visualization were performed using NumPy, pandas, Matplotlib, and Seaborn.</p>
-          <p class="reveal">This project was designed as an exploratory study into the challenges of financial forecasting. Stock prices are influenced by many factors, including economic indicators, company performance, geopolitical events and market sentiment, which makes accurate prediction inherently difficult. The goal of this work was to investigate how machine learning techniques can be applied to financial time-series data and to better understand the limitations of such models.</p>
-          <a class="btn btn--ghost btn--sm reveal" href="https://1drv.ms/v/s!AmZUuXEUd5PYjJ5a2i8zYDrv4S1Ktg?e=GlcN7O" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Watch video demo</a>
-        </section>
-
-        <section id="upper-limb-app">
-          <h2 class="reveal">Application for Upper Limb Exoskeleton</h2>
-          <div class="chips entry__tags reveal"><span class="chip chip--outline">C++</span><span class="chip chip--outline">ROS</span><span class="chip chip--outline">Boost</span><span class="chip chip--outline">Multithreading</span><span class="chip chip--outline">Ubuntu</span></div>
-          <figure class="reveal">
-            <a class="zoomable" href="assets/images/sw-upper-limb-gui.webp" data-lightbox="sw" data-caption="Application for Upper Limb Exoskeleton">
-              <img src="assets/images/sw-upper-limb-gui.webp" alt="User interface of the upper limb exoskeleton application" width="1576" height="974" loading="lazy"></a>
-          </figure>
-          <p class="reveal">I was responsible for designing the overall software architecture, integrating software components using the Boost library and multithreading, and developing a comprehensive user interface with C++ and Python on Ubuntu using ROS (Robot Operating System) within a six-month timeframe. The objective was to enable real-time data visualization for IMUs, encoders, and force sensors, allowing users to monitor the operational condition of the exoskeleton. The system also supports customized parameter input, with user-defined data stored for personalization, and provides control capabilities for the upper limb exoskeleton.</p>
-          <a class="btn btn--ghost btn--sm reveal" href="https://1drv.ms/v/s!AmZUuXEUd5PYjJ5xuqneegELDF_Egg?e=4dkP9b" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Watch video demo</a>
-        </section>
-
         <section id="lower-limb-app">
-          <h2 class="reveal">Application for Lower Limb Exoskeleton</h2>
+          <h2 class="reveal">Application for Lower Limb Exoskeleton<span class="year">(2024)</span></h2>
           <div class="chips entry__tags reveal"><span class="chip chip--outline">Python</span><span class="chip chip--outline">rospy</span><span class="chip chip--outline">Plotly Dash</span><span class="chip chip--outline">Flask</span><span class="chip chip--outline">Ubuntu</span></div>
           <figure class="reveal">
             <a class="zoomable" href="assets/images/sw-lower-limb-gui.webp" data-lightbox="sw" data-caption="Web-based GUI for Lower Limb Exoskeleton">
@@ -109,19 +78,8 @@
           </div>
         </section>
 
-        <section id="wheelchair">
-          <h2 class="reveal">User Interface for Wheelchair Teleoperation</h2>
-          <div class="chips entry__tags reveal"><span class="chip chip--outline">JavaScript</span><span class="chip chip--outline">HTML / CSS</span><span class="chip chip--outline">ROS</span><span class="chip chip--outline">rosbridge</span><span class="chip chip--outline">roslibjs</span><span class="chip chip--outline">MongoDB</span></div>
-          <figure class="reveal">
-            <a class="zoomable" href="assets/images/sw-wheelchair-ui.webp" data-lightbox="sw" data-caption="User Interface for Wheelchair Teleoperation">
-              <img src="assets/images/sw-wheelchair-ui.webp" alt="Web-based teleoperation interface for an electric wheelchair" width="1825" height="1019" loading="lazy"></a>
-          </figure>
-          <p class="reveal">I independently developed a web-based user interface within three months to teleoperate an electric wheelchair over a WLAN. Built with JavaScript, HTML, and CSS on Ubuntu using ROS, the interface displays real-time camera feeds and a 2D map of the environment. User registration and login authentication were implemented with MongoDB and Mongoose to control website access. The system leverages state-of-the-art libraries, including rosbridge and roslibjs.</p>
-          <a class="btn btn--ghost btn--sm reveal" href="https://1drv.ms/v/c/d893771471b95466/IQC6IynL4VgoSKF7tUf_BeeaAarDawWyKZlJsKZq0PXHe6g?e=bQSmSy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Watch video demo</a>
-        </section>
-
         <section id="simulation">
-          <h2 class="reveal">Simulation of Upper Limb Exoskeleton</h2>
+          <h2 class="reveal">Simulation of Upper Limb Exoskeleton<span class="year">(2024)</span></h2>
           <div class="chips entry__tags reveal"><span class="chip chip--outline">ROS</span><span class="chip chip--outline">RViz</span><span class="chip chip--outline">Gazebo</span><span class="chip chip--outline">MuJoCo</span><span class="chip chip--outline">URDF</span></div>
           <p class="reveal">This robot arm (Upper Limb Exoskeleton) is designed to provide assistive force for patients suffering from stroke, spinal cord injuries or weak motor control in their arms to regain the ability to perform daily tasks such as eating, drinking, and other personal care activities independently. The assistive support force from the robot arm encourages patients to engage more in daily activities, which can contribute to overall physical and mental well-being. In other words, improving the ability to perform ADLs also directly impacts a patient's quality of life.</p>
 
@@ -158,6 +116,48 @@
               <figcaption>The robot arm attached to the user's forearm, demonstrating realistic interactions in a physical environment.</figcaption>
             </figure>
           </div>
+        </section>
+
+        <section id="wheelchair">
+          <h2 class="reveal">User Interface for Wheelchair Teleoperation<span class="year">(2023)</span></h2>
+          <div class="chips entry__tags reveal"><span class="chip chip--outline">JavaScript</span><span class="chip chip--outline">HTML / CSS</span><span class="chip chip--outline">ROS</span><span class="chip chip--outline">rosbridge</span><span class="chip chip--outline">roslibjs</span><span class="chip chip--outline">MongoDB</span></div>
+          <figure class="reveal">
+            <a class="zoomable" href="assets/images/sw-wheelchair-ui.webp" data-lightbox="sw" data-caption="User Interface for Wheelchair Teleoperation">
+              <img src="assets/images/sw-wheelchair-ui.webp" alt="Web-based teleoperation interface for an electric wheelchair" width="1825" height="1019" loading="lazy"></a>
+          </figure>
+          <p class="reveal">I independently developed a web-based user interface within three months to teleoperate an electric wheelchair over a WLAN. Built with JavaScript, HTML, and CSS on Ubuntu using ROS, the interface displays real-time camera feeds and a 2D map of the environment. User registration and login authentication were implemented with MongoDB and Mongoose to control website access. The system leverages state-of-the-art libraries, including rosbridge and roslibjs.</p>
+          <a class="btn btn--ghost btn--sm reveal" href="https://1drv.ms/v/c/d893771471b95466/IQC6IynL4VgoSKF7tUf_BeeaAarDawWyKZlJsKZq0PXHe6g?e=bQSmSy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Watch video demo</a>
+        </section>
+
+        <section id="upper-limb-app">
+          <h2 class="reveal">Application for Upper Limb Exoskeleton<span class="year">(2022–2023)</span></h2>
+          <div class="chips entry__tags reveal"><span class="chip chip--outline">C++</span><span class="chip chip--outline">ROS</span><span class="chip chip--outline">Boost</span><span class="chip chip--outline">Multithreading</span><span class="chip chip--outline">Ubuntu</span></div>
+          <figure class="reveal">
+            <a class="zoomable" href="assets/images/sw-upper-limb-gui.webp" data-lightbox="sw" data-caption="Application for Upper Limb Exoskeleton">
+              <img src="assets/images/sw-upper-limb-gui.webp" alt="User interface of the upper limb exoskeleton application" width="1576" height="974" loading="lazy"></a>
+          </figure>
+          <p class="reveal">I was responsible for designing the overall software architecture, integrating software components using the Boost library and multithreading, and developing a comprehensive user interface with C++ and Python on Ubuntu using ROS (Robot Operating System) within a six-month timeframe. The objective was to enable real-time data visualization for IMUs, encoders, and force sensors, allowing users to monitor the operational condition of the exoskeleton. The system also supports customized parameter input, with user-defined data stored for personalization, and provides control capabilities for the upper limb exoskeleton.</p>
+          <a class="btn btn--ghost btn--sm reveal" href="https://1drv.ms/v/s!AmZUuXEUd5PYjJ5xuqneegELDF_Egg?e=4dkP9b" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Watch video demo</a>
+        </section>
+
+        <section id="stock-screener">
+          <h2 class="reveal">Stock Screening Application<span class="year">(2016–2023)</span></h2>
+          <div class="chips entry__tags reveal"><span class="chip chip--outline">C++</span><span class="chip chip--outline">Qt</span><span class="chip chip--outline">Backtesting</span><span class="chip chip--outline">Time-series analysis</span></div>
+          <figure class="reveal">
+            <a class="zoomable" href="assets/images/sw-stock-screener.webp" data-lightbox="sw" data-caption="Stock Screening Application (C++ / Qt)">
+              <img src="assets/images/sw-stock-screener.webp" alt="Screenshot of the stock screening desktop application" width="1917" height="777" loading="lazy"></a>
+          </figure>
+          <p class="reveal">I independently developed this desktop application in C++ using the Qt framework starting in 2016 to strengthen my C++ engineering skills and explore quantitative analysis of financial markets. The system was continuously improved over five years during personal time and demonstrates several capabilities including chart visualization, technical indicator analysis, and experimentation with simple quantitative trading strategies.</p>
+          <p class="reveal">The application includes automated data ingestion of publicly available historical market data from sources such as SGX and Yahoo Finance, enabling large-scale time-series analysis and backtesting. It supports backtesting across 38 technical indicators, allowing experimentation with parameter configurations and evaluation of potential trading strategies.</p>
+          <a class="btn btn--ghost btn--sm reveal" href="https://1drv.ms/v/c/d893771471b95466/IQDR80LGyEpMT46fj4IzHxcrAWNcNDyTNAyYCFSw5Z1uZD4?e=xySwZF" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Watch video demo</a>
+        </section>
+
+        <section id="stock-ml">
+          <h2 class="reveal">Stock Price Prediction using Machine Learning<span class="year">(2020)</span></h2>
+          <div class="chips entry__tags reveal"><span class="chip chip--outline">Python</span><span class="chip chip--outline">TensorFlow</span><span class="chip chip--outline">Keras</span><span class="chip chip--outline">Scikit-learn</span><span class="chip chip--outline">LSTM</span><span class="chip chip--outline">pandas</span></div>
+          <p class="reveal">To further develop my Python and machine learning skills, I built a prototype system to explore stock price prediction using historical data collected from the stock screening application. The project utilizes modern machine learning frameworks including TensorFlow, Keras, and Scikit-learn to experiment with regression, classification, and LSTM models for time-series forecasting. Data preprocessing, cleaning, and visualization were performed using NumPy, pandas, Matplotlib, and Seaborn.</p>
+          <p class="reveal">This project was designed as an exploratory study into the challenges of financial forecasting. Stock prices are influenced by many factors, including economic indicators, company performance, geopolitical events and market sentiment, which makes accurate prediction inherently difficult. The goal of this work was to investigate how machine learning techniques can be applied to financial time-series data and to better understand the limitations of such models.</p>
+          <a class="btn btn--ghost btn--sm reveal" href="https://1drv.ms/v/s!AmZUuXEUd5PYjJ5a2i8zYDrv4S1Ktg?e=GlcN7O" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Watch video demo</a>
         </section>
 
         <nav class="pager" aria-label="More projects">
