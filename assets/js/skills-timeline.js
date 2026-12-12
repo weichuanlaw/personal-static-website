@@ -35,17 +35,17 @@
       { name: "Engineering Simulation & CFD", family: "hw", tools: "Ansys, finite element analysis",
         levels: { 2013: 1, 2014: 1, 2015: 2, 2016: 2, 2017: 3, 2018: 3, 2019: 3, 2020: 3, 2021: 3, 2022: 2, 2023: 1 } },
       { name: "C++ & Desktop Apps", family: "sw", tools: "C++, Qt, Boost, multithreading",
-        levels: { 2022: 3, 2023: 4, 2024: 3 } },
+        levels: { 2022: 3, 2023: 3, 2024: 4 } },
       { name: "Data Engineering & Streaming", family: "data", tools: "SQL, TimescaleDB, Redis, Celery, Kafka, Docker",
         levels: { 2022: 1, 2023: 2, 2024: 2, 2025: 2, 2026: 2 } },
       { name: "Python & Full-stack Web Apps", family: "sw", tools: "Python, JavaScript, React, Flask, Plotly Dash, Socket.IO",
-        levels: { 2023: 2, 2024: 5, 2025: 8, 2026: 8 } }
+        levels: { 2023: 3, 2024: 4, 2025: 8, 2026: 8 } }
     ],
     // side projects in personal time: drawn separately below the main lanes and
     // NOT counted in the yearly total (same 0-10 scale, for circle size only)
     side: [
       { name: "Stock Screening App (C++ / Qt)", family: "side", tools: "C++, Qt, technical indicators, backtesting, time-series analysis",
-        levels: { 2016: 1, 2017: 2, 2018: 2, 2019: 2, 2020: 2, 2021: 2, 2022: 2, 2023: 1, 2024: 1 } }
+        levels: { 2016: 1, 2017: 2, 2018: 2, 2019: 2, 2020: 2, 2021: 2, 2022: 2, 2023: 1 } }
     ]
   };
   DATA.side.forEach(function (l) { l.side = true; });
